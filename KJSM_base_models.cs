@@ -3,16 +3,17 @@
 		public string Name { get; set; } = "New Project";
 		public string SystemName { get; set; } = "new_project";
 		public string AuthorName { get; set; } = "Author";
-		public string MCVersion { get; set; } = "1.20";
 		public List<AddonItem> AddonItems { get; set; } = [];
 		public List<AddonBlock> AddonBlocks { get; set; } = [];
 	}
 
-	public class AddonBlock {
+	public class AddonElement { }
+
+	public class AddonBlock : AddonElement {
 		public string SystemName { get; set; } = "new_block";
 		public string DisplayName { get; set; } = "New Block";
-        public string Tooltip { get; set; } = string.Empty;
         public string TextureName { get; set; } = string.Empty;
+		public int MaxInStack { get; set; } = 64;
 		public float Hardness { get; set; } = 1.0f;
 		public float Resistance { get; set; } = 1.0f;
 		public bool IsUnbreakable { get; set; } = false;
@@ -32,7 +33,7 @@
 		public bool IsRedstoneConductor { get; set; } = true;
     }
 
-	public class AddonItem {
+	public class AddonItem : AddonElement {
 		public string SystemName { get; set; } = "new_item";
 		public string DisplayName { get; set; } = "New Item";
 		public string Tooltip { get; set; } = string.Empty;

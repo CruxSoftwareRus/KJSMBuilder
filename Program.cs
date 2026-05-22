@@ -6,7 +6,7 @@ namespace KJSMBuilder {
 			//TestProjectGenerator.GenerateTestProject("C:/Users/andre/Desktop/TestProject.kjsm");
 			//return;
 
-			if (args.Length != 1) return; // Exit program if no params
+			if (args.Length != 1) return;
 			GlobalData.Links.ProjectFilePath = args[0];
 			var path = Path.GetDirectoryName(args[0]);
 			if (path is not null) {

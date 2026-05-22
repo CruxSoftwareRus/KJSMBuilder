@@ -1,13 +1,15 @@
-﻿namespace KJSMBuilder {
+﻿using System.IO;
+
+namespace KJSMBuilder {
 	static class ItemBuilder {
 		public static string BuildItem(AddonItem item) {
 			string ResultString = String.Empty;
-			ResultString += $"event.create({GlobalData.Project.SystemName}:{item.SystemName})";
-			ResultString += $".texture('{GlobalData.Project.SystemName}:item/{item.TextureName}')";
-			ResultString += $".displayName('{item.DisplayName}')";
+			ResultString += $"event.create(\'{GlobalData.Project.SystemName}:{item.SystemName}\')";
+			ResultString += $".texture(\'{GlobalData.Project.SystemName}:item/{Path.GetFileNameWithoutExtension(item.TextureName)}\')";
+			ResultString += $".displayName(\'{item.DisplayName}\')";
 
 			if (item.Tooltip != "") {
-                ResultString += $".tooltip('{item.Tooltip}')";
+                ResultString += $".tooltip(\'{item.Tooltip}\')";
             }
 
 			if (item.IsGlowing) {
@@ -19,11 +21,11 @@
 			}
 
 			if (item.Rarity != Rarity.common) {
-				ResultString += $".rarity({item.Rarity})";
+				ResultString += $".rarity(\'{item.Rarity}\')";
 			}
 
 			if (item.Type != ItemTypes.basic) {
-				ResultString += $".type('{item.Type}')";
+				ResultString += $".type(\'{item.Type}\')";
 			}
 
 			ResultString += ";";

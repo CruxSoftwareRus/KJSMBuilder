@@ -7,7 +7,6 @@ namespace KJSMBuilder {
                 Name = "Cruxdustry",
                 SystemName = "cruxdustry",
                 AuthorName = "Volvox",
-                MCVersion = "1.20"
             };
 
 			AddonItem item1 = new() {
