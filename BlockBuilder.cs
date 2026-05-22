@@ -1,6 +1,4 @@
-﻿using System.IO;
-
-namespace KJSMBuilder {
+﻿namespace KJSMBuilder {
 	static class BlockBuilder {
 		public static string BuildBlock(AddonBlock block) {
 			string ResultString = String.Empty;
@@ -9,7 +7,7 @@ namespace KJSMBuilder {
 			ResultString += $".displayName(\'{block.DisplayName}\')";
 
 			if (block.MaxInStack != 64) {
-				ResultString += $".maxInStack({block.MaxInStack})";
+				ResultString += $".maxStackSize({block.MaxInStack})";
 			}
 
 			if (block.Hardness != 1.0f) {

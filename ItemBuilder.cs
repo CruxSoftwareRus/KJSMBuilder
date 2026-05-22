@@ -17,7 +17,7 @@ namespace KJSMBuilder {
 			}
 
 			if (item.MaxInStack != 64) {
-				ResultString += $".maxInStack({item.MaxInStack})";
+				ResultString += $".maxStackSize({item.MaxInStack})";
 			}
 
 			if (item.Rarity != Rarity.common) {
