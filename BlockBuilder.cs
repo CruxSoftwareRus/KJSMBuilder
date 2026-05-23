@@ -1,4 +1,6 @@
-﻿namespace KJSMBuilder {
+﻿using System.Globalization;
+
+namespace KJSMBuilder {
 	static class BlockBuilder {
 		public static string BuildBlock(AddonBlock block) {
 			string ResultString = String.Empty;
@@ -11,11 +13,11 @@
 			}
 
 			if (block.Hardness != 1.0f) {
-				ResultString += $".hardness({block.Hardness})";
+				ResultString += $".hardness({block.Hardness.ToString(CultureInfo.InvariantCulture)})";
 			}
 
 			if (block.Resistance != 1.0f) {
-				ResultString += $".resistance({block.Resistance})";
+				ResultString += $".resistance({block.Resistance.ToString(CultureInfo.InvariantCulture)})";
 			}
 
 			if (block.IsUnbreakable) {
@@ -23,7 +25,7 @@
 			}
 
 			if (block.LightLevel != 0.0f) {
-				ResultString += $".lightLevel({block.LightLevel})";
+				ResultString += $".lightLevel({block.LightLevel.ToString(CultureInfo.InvariantCulture)})";
 			}
 
 			if (block.SoundType != BlockSoundTypes.no) {
@@ -92,15 +94,15 @@
 			}
 
 			if (block.Slipperiness != 0.6f) {
-				ResultString += $".slipperiness({block.Slipperiness})";
+				ResultString += $".slipperiness({block.Slipperiness.ToString(CultureInfo.InvariantCulture)})";
 			}
 
 			if (block.SpeedFactor != 1.0f) {
-				ResultString += $".speedFactor({block.SpeedFactor})";
+				ResultString += $".speedFactor({block.SpeedFactor.ToString(CultureInfo.InvariantCulture)})";
 			}
 
 			if (block.JumpFactor != 1.0f) {
-				ResultString += $".jumpFactor({block.JumpFactor})";
+				ResultString += $".jumpFactor({block.JumpFactor.ToString(CultureInfo.InvariantCulture)})";
 			}
 
 			if (!block.IsRedstoneConductor) {

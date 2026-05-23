@@ -4,7 +4,11 @@ namespace KJSMBuilder {
 	static class ItemBuilder {
 		public static string BuildItem(AddonItem item) {
 			string ResultString = String.Empty;
-			ResultString += $"event.create(\'{GlobalData.Project.SystemName}:{item.SystemName}\')";
+			if (item.Type != ItemTypes.basic) {
+                ResultString += $"event.create(\'{GlobalData.Project.SystemName}:{item.SystemName}\', \'{item.Type}\')";
+            } else {
+                ResultString += $"event.create(\'{GlobalData.Project.SystemName}:{item.SystemName}\')";
+            }
 			ResultString += $".texture(\'{GlobalData.Project.SystemName}:item/{Path.GetFileNameWithoutExtension(item.TextureName)}\')";
 			ResultString += $".displayName(\'{item.DisplayName}\')";
 
